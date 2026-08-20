@@ -1,0 +1,59 @@
+class Funcionario:
+    TAXA = 0.10  # 10% de desconto
+
+    def __init__(self, nome, valor_hora, horas_trabalhadas):
+        self.nome = nome
+        self.valor_hora = valor_hora
+        self.horas_trabalhadas = horas_trabalhadas
+
+    def calcular_pagamento(self):
+        salario_bruto = self.valor_hora * self.horas_trabalhadas
+        desconto = salario_bruto * self.TAXA
+        salario_liquido = salario_bruto - desconto
+
+        return salario_liquido
+
+    def __str__(self):
+        return (f"Nome: {self.nome}\n"
+                f"Valor por hora: R$ {self.valor_hora:.2f}\n"
+                f"Horas trabalhadas: {self.horas_trabalhadas}")
+
+
+class FuncionarioComum(Funcionario):
+
+    def calcular_pagamento(self):
+        salario_bruto = self.valor_hora * self.horas_trabalhadas
+        desconto = salario_bruto * self.TAXA
+
+        return salario_bruto - desconto
+
+
+class FuncionarioEspecial(Funcionario):
+
+    def calcular_pagamento(self):
+        salario_bruto = self.valor_hora * self.horas_trabalhadas
+
+        adicional = salario_bruto * 0.20
+        salario_com_adicional = salario_bruto + adicional
+
+        desconto = salario_com_adicional * self.TAXA
+
+        return salario_com_adicional - desconto
+
+
+# Lista de funcionários
+funcionarios = [
+    FuncionarioComum("Ana", 20, 160),
+    FuncionarioEspecial("João", 25, 160),
+    FuncionarioComum("Maria", 18, 120),
+    FuncionarioEspecial("Carlos", 30, 180)
+]
+
+
+# Percorrendo a lista
+for funcionario in funcionarios:
+    print("=" * 35)
+    print(funcionario)
+    print(f"Pagamento líquido: R$ {funcionario.calcular_pagamento():.2f}")
+
+print("=" * 35)
